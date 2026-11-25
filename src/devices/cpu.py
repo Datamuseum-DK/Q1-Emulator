@@ -66,11 +66,11 @@ class Cpu:
 
     def getinst(self):
         try:
-            instr = self.b.build_instr(self.m.pc,
+            instr, sz = self.b.build_instr(self.m.pc,
                 bytes(self.m.memory[self.m.pc:self.m.pc + Cpu.MAX_INSTR_SIZE]))
             instr_str = f"{instr}"
             # Get and verbalise the instruction bytes.
-            instr_bytes = bytes(self.m.memory[instr.addr:instr.addr + instr.size])
+            instr_bytes = bytes(self.m.memory[self.m.pc:self.m.pc + sz])
             instr_bytes_str = ' '.join(f'{b:02x}' for b in instr_bytes)
             return instr_str, instr_bytes, instr_bytes_str
         except Exception as e:
