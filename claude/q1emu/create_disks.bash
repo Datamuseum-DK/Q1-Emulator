@@ -11,5 +11,6 @@ python q1disk.py convert $BASE/f1582/f1582.py disks/f1582.q1d
 python q1disk.py convert $BASE/f1593/f1593.py disks/f1593.q1d
 python q1disk.py convert $BASE/f1598/f1598.py disks/f1598.q1d
 python q1disk.py convert $BASE/f1610/f1610.py disks/f1610.q1d
+python q1disk.py convert $BASE/f1615/f1615.py disks/f1615.q1d
 python q1disk.py convert $BASE/gamesdsk/gamesdsk.py disks/gamesdsk.q1d
 python q1disk.py convert $BASE/prgdsk/prgdsk.py disks/prgdsk.q1d
