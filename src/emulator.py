@@ -95,7 +95,7 @@ class Emulator:
                 print(f'{ch}')
 
             if ch == 0x222b:       # opt-b -> hexdump
-                self.cpu.mem.hexdump(0x2000, 0x10000 - 0x2000)
+                self.cpu.mem.hexdump(0x2000, 0x4000)
             elif ch == 402: # opt-f function keys
                 k = 'F' + input("fn key:\n")
                 #print('key:', k)
@@ -209,7 +209,7 @@ class Emulator:
 
 
             if self.icount % args.dumpfreq == 0 and args.hexdump:
-                cpu.mem.hexdump(0x2000, 0x10000 - 0x2000) # dump RAM part of memory
+                cpu.mem.hexdump(0x2000, 0x6000) # dump part of RAM memory
 
             # Debugging PL/1 programs (experimental)
             # if cpu.m.pc > 0x1880:
@@ -296,7 +296,4 @@ if __name__ == "__main__":
         sys.exit()
 
     emulator = Emulator(args)
-    try:
-        emulator.run()
-    except:
-        pass
+    emulator.run()
